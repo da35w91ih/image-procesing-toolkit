@@ -21,7 +21,7 @@ Modular Design — Organize algorithms into reusable components that can be exte
 
 Supported Algorithms and Operations
 
-*1. Image Compression*
+**1. Image Compression**
 
 The toolkit supports JPEG/JPG compression for reducing image file sizes.
 
@@ -39,7 +39,7 @@ Supported formats: .jpg, .jpeg
 
 JPEG compression is lossy, so the resulting image may differ slightly from the original.
 
-*2. Image Segmentation*
+**2. Image Segmentation*
 
 Image segmentation divides an image into regions or objects based on characteristics such as intensity, color, or spatial structure.
 
