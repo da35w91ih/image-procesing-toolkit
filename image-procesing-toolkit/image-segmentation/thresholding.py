@@ -1,4 +1,3 @@
-import numpy as np
 from PIL import Image
 # matplotlib.pyplot as plt 
 
