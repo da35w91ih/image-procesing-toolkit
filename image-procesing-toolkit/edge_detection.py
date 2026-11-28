@@ -27,13 +27,26 @@ GPrewity = np.array([[1,1,1],
                [-1,-1,-1]])
 
 
+GLaplacianx = np.array([[0,-1,0],
+               [-1,4,-1],
+               [0,-1,0]])
+
+
+GLaplaciany = np.array([[-1,-1,-1],
+               [-1,8,-1],
+               [-1,-1,-1]])
+
+
 class SobelEdgeDetection:
     def __init__(self):
         super().__init__()
 
     def apply(self, image:np.array , kernel_size:int=3) -> np.array:
-        imageY=np.zeros((447,447))
-        imageX=np.zeros((447,447))
+        width, height = image.shape
+
+        imageY=np.zeros((width,height))
+        imageX=np.zeros((width,height))
+
         for i in range(width-2):
             for j in range(height-2):
                 
@@ -49,8 +62,11 @@ class PrewitEdgeDetection:
         super().__init__()
 
     def apply(self, image:np.array , kernel_size:int=3) -> np.array:
-        imageY=np.zeros((447,447))
-        imageX=np.zeros((447,447))
+        width, height = image.shape
+
+        imageY=np.zeros((width,height))
+        imageX=np.zeros((width,height))
+
         for i in range(width-2):
             for j in range(height-2):
                 
@@ -65,8 +81,25 @@ class LaplacianEdgeDetection:
     def __init__(self):
         super().__init__()
 
-    def apply(self, image:np.array , kernel_size:int=7) -> np.array:
-        pass
+    def apply(self, image:np.array , kernel_size:int=3) -> np.array:
+        from thresholding import thresholding
+        width, height = image.shape
+
+        imageY=np.zeros((width,height))
+        imageX=np.zeros((width,height))
+        
+        for i in range(width-2):
+            for j in range(height-2):
+                
+                imageX[i,j] = np.sum(np.sum(image[i:(i+kernel_size), j:(j+kernel_size)]*GLaplacianx))
+                imageY[i,j] = np.sum(np.sum(image[i:(i+kernel_size), j:(j+kernel_size)]*GLaplaciany))
+        imageX = np.diff(np.diff(imageX))
+        imageY = np.diff(np.diff(imageY))
+        
+        G = imageX + imageY
+        G = thresholding(G, 90)
+        
+        return G
 
 
 class CannyEdgeDetection:
@@ -100,10 +133,14 @@ prewit = PrewitEdgeDetection()
 prewit = prewit.apply(image)
 
 
+laplace = LaplacianEdgeDetection()
+laplaceimg = laplace.apply(image)
 
 
-f, (ax1, ax2, ax3) = plt.subplots(1, 3, sharey=True)
-ax1.imshow(image)
-ax2.imshow(newimage)
-ax3.imshow(prewit)
+
+f, (ax1,ax2) = plt.subplots(2,1, sharey=True)
+#ax1.imshow(image)
+#ax2.imshow(newimage)
+#ax3.imshow(prewit)
+ax1.imshow(laplaceimg, cmap="gray")
 plt.show()
