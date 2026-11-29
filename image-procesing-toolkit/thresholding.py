@@ -138,9 +138,9 @@ class MinimumErrorThresholding:
                     #Compute the criterion function.
                     J[t] = 1 + 2 * (P1 * np.log(sigma1) + P2 * np.log(sigma2)) - 2 * (P1 * np.log(mean1) + P2 * np.log(mean2))
                     print(J)
-        plt.plot(hist1)
-        plt.plot(J)
-        plt.show()
+        #plt.plot(hist1)
+        #plt.plot(J)
+        #plt.show()
         #minJ = np.min(J)
         #optimalThreshold = minJ - 0.5
         #print(optimalThreshold)
