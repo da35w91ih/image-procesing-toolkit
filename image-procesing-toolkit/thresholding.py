@@ -74,8 +74,87 @@ class AdaptiveMeanThresholding:
 
 
 
+def histogram(image):
+    width, height = image.shape
+    image=image.ravel()
+
+    print(image.shape)
+    hist=np.zeros((255,))
+    for i in range(len(image)):
+        val=image[i]
+        #print(val)
+        hist[val] = hist[val] + 1
+        #print(hist)
+    return hist
 
 
+class MinimumErrorThresholding:
+    """Minimum Error Thresholding
+    by Kittler, J. and Illingworth, J.
+    
+    Link1: https://de.scribd.com/document/412119940/Minimum-Error-Thresholding
+    Link2: https://stackoverflow.com/questions/2055774/adaptive-thresholding-implementation-of-the-minimum-error-thresholding-method
+    Link3: https://www.haralick.org/journals/improvement_kittler.pdf
+    """
+    def __init__(self):
+        super().__init__()
+
+    def apply(self, array:np.array) -> np.array:
+        width, height = array.shape
+
+        J = np.ones((255,))
+
+        # calculate histogram
+        imagehist = histogram(array)
+        #print(imagehist)
+        #print(imagehist)
+
+        newimage=np.asarray(array)
+        for t in range(255):
+            # Split the hostogram at the threshold T
+            hist1 = imagehist[:t]
+            hist2 = imagehist[(t+1):]
+
+            # Compute the number of pixels in the two classes.
+            P1 = np.sum(hist1)
+            P2 = np.sum(hist2)
+
+            if (P1 > 0) and (P2 > 0):
+                range1 = np.arange(0,t, t+1)
+                range2 = np.arange(0,t, 256-t)
+
+                # Compute the standard deviations of the classes.
+                #mean1 = np.sum(hist1 * range1) / P1
+                #mean2 = np.sum(hist2  * range2) / P2
+                mean1 = np.sum(hist1) / P1
+                mean2 = np.sum(hist1) / P2
+
+                sigma1 = np.sqrt(np.sum(hist1 - mean1)**2) / P1
+                sigma2 = np.sqrt(np.sum(hist2 - mean2)**2) / P2
+
+
+                #Only compute the criterion function if both classes contain at least two intensity values.
+                if (sigma1 > 0) and (sigma2 > 0):
+                    #Compute the criterion function.
+                    J[t] = 1 + 2 * (P1 * np.log(sigma1) + P2 * np.log(sigma2)) - 2 * (P1 * np.log(mean1) + P2 * np.log(mean2))
+                    print(J)
+        plt.plot(hist1)
+        plt.plot(J)
+        plt.show()
+        #minJ = np.min(J)
+        #optimalThreshold = minJ - 0.5
+        #print(optimalThreshold)
+
+
+        newimage=np.asarray(array)
+        for i in range(width):
+            for j in range(height):
+                val = array[i,j]
+                if array[i,j] <= J[val]:
+                    newimage[i,j] = 0
+                else:
+                    newimage[i,j] = 255
+        return newimage
 
 def main():
     if __name__ == "main":
@@ -118,10 +197,10 @@ image = image[:,:,0]
 #newimage1 = adap.apply(array=image, kernel_size=5)
 #print(newimage1)
 
-mean=AdaptiveMeanThresholding()
-newimage2=mean.apply(array=image, kernel_size=5)
+mean=MinimumErrorThresholding()
+newimage2=mean.apply(array=image)
 
 f, (ax1, ax2) = plt.subplots(1, 2, sharey=True)
 #ax1.imshow(newimage1, cmap="gray")
-ax2.imshow(newimage2)
+ax1.imshow(newimage2)
 plt.show()
