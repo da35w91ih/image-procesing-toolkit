@@ -1,274 +1,277 @@
-# Image Processing Toolkit
+# 🖼️ Image Processing Library
 
-A general-purpose image-processing toolkit that provides standard algorithms and utilities for image manipulation, analysis, and enhancement. The toolkit supports JPEG/JPG compression and includes core image-processing techniques such as image segmentation, morphological operations, filtering, and image registration.
-
-Designed to provide a modular foundation for image-processing workflows, the toolkit can be used for experimentation, algorithm development, and integration into larger image-analysis applications.
+![image info](static/title_page1.png)
 
 
-# Features
+A comprehensive image processing library providing a collection of classical computer vision and digital image processing algorithms. The package offers implementations of commonly used techniques for image enhancement, filtering, edge detection, morphological processing, feature extraction, segmentation, thresholding, and image registration.
 
-Image Compression — Compress JPEG and JPG images using standard quality settings to reduce file size while balancing visual quality.
+Whether you are working on computer vision applications, image analysis, or experimenting with digital image processing techniques, this library provides a collection of fundamental algorithms in one place.
 
-Image Segmentation — Separate images into meaningful regions or objects using standard segmentation techniques.
+## ✨ Features
 
-Morphological Operations — Apply morphological transformations to analyze and process image structures.
+### 1. Edge Detection
 
-Image Filtering — Reduce noise, smooth images, enhance edges, and extract image features using spatial filters.
+Algorithms for identifying boundaries, contours, and intensity transitions within images.
 
-Image Registration — Align images by estimating transformations between corresponding image features or structures.
+- **Canny Edge Detection** – Detects edges using gradient analysis, non-maximum suppression, and hysteresis thresholding.
+- **Laplacian** – Detects edges by computing the second-order spatial derivative of an image.
+- **Prewitt** – Detects horizontal and vertical edges using Prewitt convolution kernels.
+- **Sobel** – Detects edges using gradient approximations in horizontal and vertical directions.
 
-Modular Design — Organize algorithms into reusable components that can be extended with additional processing methods.
+### 2. Morphological Operations
 
-Supported Algorithms and Operations
+Shape-based image processing operations commonly applied to binary and grayscale images.
 
-**1. Image Compression**
+- **Opening** – Removes small objects and noise while preserving larger structures.
+- **Closing** – Fills small holes and connects nearby objects.
+- **Erosion** – Shrinks foreground regions and removes small structures.
+- **Dilation** – Expands foreground regions and fills small gaps.
 
-The toolkit supports JPEG/JPG compression for reducing image file sizes.
+### 3. Image Enhancement
 
-Key capabilities may include:
+Techniques for improving image contrast, brightness, and visual quality.
 
-Standard JPEG compression settings
+- **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast while limiting noise amplification.
+- **Gamma Correction** – Adjusts image brightness using a nonlinear intensity transformation.
+- **Histogram Equalization** – Improves global image contrast by redistributing intensity values.
 
-Configurable image quality
+### 4. Feature Extraction
 
-File size optimization
+Algorithms for detecting and describing distinctive image features.
 
-Saving compressed images to a specified output location
+- **Harris Corner Detection** – Detects corners based on local intensity variations.
+- **SIFT (Scale-Invariant Feature Transform)** – Extracts scale- and rotation-invariant keypoints and descriptors.
+- **ORB (Oriented FAST and Rotated BRIEF)** – Provides efficient keypoint detection and binary descriptors.
+- **HOG (Histogram of Oriented Gradients)** – Extracts shape and appearance features based on local gradient orientations.
 
-Supported formats: .jpg, .jpeg
+### 5. Image Filtering
 
-JPEG compression is lossy, so the resulting image may differ slightly from the original.
-
-**2. Image Segmentation*
-
-Image segmentation divides an image into regions or objects based on characteristics such as intensity, color, or spatial structure.
-
-Typical algorithms include:
-
-- Thresholding
-
-- Otsu's thresholding
-
-- Region-based segmentation
-
-- Edge-based segmentation
-
-- Clustering-based segmentation
-
-Segmentation methods can be selected according to the image characteristics and application requirements.
-
-*3. Morphological Operations*
-
-Morphological operations process image structures using a defined structuring element. They are particularly useful for binary images and can also be applied to grayscale images.
-
-- Common operations include:
-
-- Erosion — Shrinks foreground regions.
-
-- Dilation — Expands foreground regions.
-
-- Opening — Removes small foreground details and reduces noise.
-
-- Closing — Fills small gaps and holes in foreground regions.
-
-- Morphological Gradient — Highlights object boundaries.
-
-- Top-hat and Black-hat Transformations — Extract small bright or dark structures relative to their surroundings.
+![image info](static/filtering.png)
 
 
-*4. Image Filtering*
+Filtering techniques for noise reduction, smoothing, and image preprocessing.
 
-Filtering techniques modify image intensities to suppress noise, enhance details, or extract useful structures.
+- **Gaussian Filter** – Smooths images using a Gaussian kernel.
+- **Median Filter** – Reduces impulse noise while preserving edges.
+- **Mean Filter** – Smooths images by averaging neighboring pixel values.
 
-Examples include:
+### 6. Image Segmentation
 
-- Mean and Gaussian filters
+Methods for dividing an image into meaningful regions or clusters.
 
-- Median filtering
+- **Otsu Segmentation** – Separates foreground and background using an automatically determined threshold.
+- **Adaptive Thresholding** – Computes local thresholds to handle varying illumination.
+- **K-Means Clustering** – Groups pixels into clusters based on their feature similarity.
 
-- Bilateral filtering
+### 7. Thresholding
 
-- Laplacian filtering
+![image info](static/thresholding.png)
+ 
+A collection of global and local thresholding algorithms for converting grayscale images into binary representations.
 
-- Sobel and other gradient filters
+- **Adaptive Thresholding** – Determines thresholds based on local image neighborhoods.
+- **Adaptive Mean Thresholding** – Calculates local thresholds using the mean intensity of neighboring pixels.
+- **Minimum Error Thresholding** – Determines an optimal threshold by minimizing classification error.
+- **Bradley-Roth Thresholding** – Uses local integral image statistics to perform adaptive binarization.
+- **Minimum Cross-Entropy Thresholding** – Determines a threshold by minimizing cross-entropy between the original and segmented image distributions.
+- **Double Thresholding** – Uses two threshold values to classify pixels into different intensity regions.
+- **Kapur's Entropy-Based Thresholding** – Determines an optimal threshold by maximizing the entropy of foreground and background classes.
+- **Otsu Thresholding** – Automatically determines a global threshold by maximizing between-class variance.
 
-- High-pass and low-pass filtering
+### 8. Image Registration
 
-The choice of filter depends on the desired outcome, such as noise reduction, smoothing, or edge detection.
+Techniques for aligning two or more images of the same scene or object.
 
+- Image alignment and geometric transformation.
+- Feature-based matching and correspondence.
+- Estimation of transformations between images.
+- Image-to-image alignment for comparison and analysis.
 
-*5. Image Registration*
-
-Image registration aligns two or more images of the same scene or object into a common coordinate system.
-
-- Typical registration steps include:
-
-- Feature detection and matching
-
-- Estimation of geometric transformations
-
-- Translation, rotation, and scaling correction
-
-- Affine transformation
-
-- Perspective transformation
-
-- Image warping and resampling
-
-- Registration can support applications such as image comparison, multi-image analysis, and alignment of images acquired under different conditions.
-
-
-# Installation
+## 🛠️ Installation
 
 Clone the repository:
 
-git clone https://github.com/your-username/image-processing-toolkit.git cd image-processing-toolkit 
+```bash
+git clone https://github.com/da35w91ih/image-processing-toolkit.git
+```
 
-Install the dependencies according to the project's configuration. For a Python implementation using common image-processing libraries, the following packages may be useful:
+Navigate to the project directory:
 
-pip install numpy scipy pillow opencv-python scikit-image 
+```bash
+cd image-processing-toolkit
+```
 
-The required dependencies depend on which algorithms are implemented in the toolkit.
+Install the required dependencies:
 
-Usage
+```bash
+pip install -r requirements.txt
+```
 
-The toolkit is intended to provide reusable functions for individual image-processing operations.
+If the package supports installation through pip, you can also use:
 
-A typical workflow consists of:
+```bash
+pip install .
+```
 
-Loading an image.
+## 🚀 Usage
 
-Selecting the required processing algorithm.
+Import the desired algorithms from the package and apply them to your images.
 
-Configuring algorithm parameters.
+The following examples illustrate the intended usage. Adapt the imports and function names to match the actual implementation.
 
-Applying the operation.
+### Example: Edge Detection
 
-Saving or analyzing the resulting image.
+```python
+   
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-Example: JPEG/JPG Compression
+sobel = SobelEdgeDetection()
+sobelimg, _ = sobel.apply(image_orig)
 
-The following example demonstrates JPEG compression using Pillow:
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(sobelimg, cmap="gray")
+plt.show()
+```
 
-from PIL import Image def compress_image(input_path, output_path, quality=75): """Compress a JPEG image using standard quality settings.""" with Image.open(input_path) as image: if image.format != "JPEG": raise ValueError("Input must be a JPEG/JPG image.") image.save( output_path, format="JPEG", quality=quality, optimize=True, ) return output_path compress_image("input.jpg", "output.jpg") 
+### Example: Image Enhancement
 
-Install Pillow if required:
+```python
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-pip install Pillow 
+sobel = GammaCorrection()
+gamma = sobel.apply(image_orig)
 
-The quality value of 75 is an example default and can be adjusted to suit the desired balance between image quality and file size.
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(gamma, cmap="gray")
+plt.show()
+```
 
-Example: Morphological Operations
+### Example: Morphological Operations
 
-The following example demonstrates binary image opening using OpenCV:
+```python
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-import cv2 import numpy as np image = cv2.imread("input.jpg", cv2.IMREAD_GRAYSCALE) if image is None: raise FileNotFoundError("Unable to load input image.") _, binary = cv2.threshold( image, 127, 255, cv2.THRESH_BINARY, ) kernel = np.ones((3, 3), dtype=np.uint8) result = cv2.morphologyEx( binary, cv2.MORPH_OPEN, kernel, ) cv2.imwrite("morphological_result.png", result) 
+opening = Opening()
+opening_img = opening.apply(image_orig)
 
-This example converts the input image to a binary representation before applying morphological opening. The threshold and structuring element can be adjusted for different applications.
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(opening_img, cmap="gray")
+plt.show()
+```
 
-Suggested Project Structure
+### Example: Image Filtering
 
-image-processing-toolkit/ ├── src/ │ └── image_processing_toolkit/ │ ├── __init__.py │ ├── compression.py │ ├── segmentation.py │ ├── morphology.py │ ├── filtering.py │ └── registration.py ├── tests/ │ ├── test_compression.py │ ├── test_segmentation.py │ ├── test_morphology.py │ ├── test_filtering.py │ └── test_registration.py ├── examples/ ├── requirements.txt ├── README.md └── LICENSE 
+```python
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-This structure is a suggested organization; it can be adapted to the actual repository and implementation language.
+mean = MeanFilter()
+mean_img = mean.apply(image_orig)
 
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(mean_img, cmap="gray")
+plt.show()
+```
 
-# Requirements
+### Example: Thresholding
 
-For a Python-based implementation, common dependencies include:
+```python
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-Python 3.9+ — Programming language.
+doubleth = DoubleThreshold()
+threshold_img = doubleth.apply(image_orig)
 
-NumPy — Array operations and numerical computation.
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(threshold_img, cmap="gray")
+plt.show()
+```
 
-SciPy — Scientific computing and image-processing utilities.
+### Example: Feature Extraction
 
-Pillow — Image loading, saving, and JPEG/JPG compression.
+```python
+image = image[:,:,0]
+image_orig = deepcopy(image)
+width, height = image.shape
 
-OpenCV — Image processing, morphological operations, filtering, and registration utilities.
+harris = HarrisFeatureExtraction()
+harris_img = harris.apply(image_orig)
 
-scikit-image — Image segmentation, filtering, morphology, and related algorithms.
+f, (ax1,ax2) = plt.subplots(1,2, sharey=True)
+ax1.imshow(image, cmap="gray")
+ax2.imshow(harris_img, cmap="gray")
+plt.show()
+```
 
-Only dependencies used by the actual implementation need to be installed.
+*Note: These examples use illustrative module and function names. Replace them with the actual API provided by the package.*
 
+## 📦 Dependencies
 
-# Testing
+The package may use the following libraries, depending on the implementation:
 
-If the project uses pytest, run the test suite with:
+- [NumPy](https://numpy.org/) – Numerical computations and array operations.
+- [OpenCV](https://opencv.org/) – Image processing and computer vision operations.
+- [SciPy](https://scipy.org/) – Scientific and numerical computing.
+- [Matplotlib](https://matplotlib.org/) – Image visualization and plotting.
+- [scikit-image](https://scikit-image.org/) – Image processing and feature extraction.
 
-pip install pytest pytest 
+## 🧪 Testing
 
-Tests should cover:
+Run the test suite using:
 
-Valid and invalid image inputs
+```bash
+pytest
+```
 
-Compression output and image quality settings
+## 🎯 Applications
 
-Segmentation results for representative images
+This library can be used for:
 
-Morphological operations on binary and grayscale images
+- Digital image processing education and research.
+- Computer vision prototyping.
+- Image enhancement and restoration.
+- Object and feature detection.
+- Image segmentation and classification preprocessing.
+- Document image processing and binarization.
+- Image alignment and comparison.
 
-Filtering behavior and output dimensions
+## 🤝 Contributing
 
-Registration accuracy using known transformations
+Contributions are welcome!
 
+If you would like to contribute:
 
-# Applications
+1. Fork the repository.
+2. Create a new feature branch.
+3. Implement your changes.
+4. Add or update tests.
+5. Submit a pull request.
 
-The toolkit can serve as a foundation for:
+Please ensure that new algorithms are documented and include appropriate examples where possible.
 
-General-purpose image manipulation
+## 📄 License
 
-Computer vision experiments
+This project is licensed under the [MIT License](LICENSE).
 
-Image enhancement and noise reduction
+## 👨‍💻 Author
 
-Object and region extraction
+**Your Name**
 
-Shape analysis
+- GitHub: [@da35w91ih](https://github.com/da35w91ih)
 
-Image alignment and comparison
+---
 
-Scientific and research-oriented image analysis
-
-Future Improvements
-
-Potential extensions include:
-
-Batch processing and pipeline composition
-
-Additional segmentation algorithms
-
-Adaptive and frequency-domain filtering
-
-Advanced feature-based and intensity-based registration
-
-Support for additional image formats
-
-Command-line interface
-
-Performance optimization and parallel processing
-
-Documentation with algorithm-specific examples
-
-
-# Contributing
-
-Contributions are welcome.
-
-Fork the repository.
-
-Create a feature branch.
-
-Implement the changes.
-
-Add or update tests.
-
-Submit a pull request describing the changes.
-
-# License
-
-Add the applicable open-source license and include the corresponding LICENSE file.
-
-Image Processing Toolkit — A modular collection of standard image-processing algorithms for compression, segmentation, morphology, filtering, and image registration.
-
+⭐ If you find this project useful, consider giving it a star on GitHub!
