@@ -1,6 +1,6 @@
 # 🖼️ Image Processing Library
 
-![image info](static/title_page1.png)
+![image info](static/title_page1.jpg)
 
 
 A comprehensive image processing library providing a collection of classical computer vision and digital image processing algorithms. The package offers implementations of commonly used techniques for image enhancement, filtering, edge detection, morphological processing, feature extraction, segmentation, thresholding, and image registration.
