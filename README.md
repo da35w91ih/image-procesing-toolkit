@@ -11,6 +11,8 @@ Whether you are working on computer vision applications, image analysis, or expe
 
 ### 1. Edge Detection
 
+![image info](static/edge_detection.png)
+
 Algorithms for identifying boundaries, contours, and intensity transitions within images.
 
 - **Canny Edge Detection** – Detects edges using gradient analysis, non-maximum suppression, and hysteresis thresholding.
