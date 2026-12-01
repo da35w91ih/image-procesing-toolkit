@@ -36,14 +36,14 @@ class GaussianFilter:
     def __init__(self):
         super().__init__()
 
-    def apply(self, image:np.array, kernel_size:int, amplitude: int=255, sigma: float=10):
+    def apply(self, image:np.array, kernel_size:int=15, amplitude: int=255, sigma: float=10):
         width,height=image.shape
 
         kernel = gkern(kernel_size)
         
         newimage = np.copy(image)
-        for i in range(width-4):
-            for j in range(height-4):
+        for i in range(width-14):
+            for j in range(height-14):
                 newimage[i,j] = np.sum(np.sum(image[i:(i+kernel_size),j:(j+kernel_size)] * kernel))
         return newimage
       
@@ -84,7 +84,7 @@ def main():
     medianimg = median.apply(image, kernel_size=5)
 
     gauss = GaussianFilter()
-    gaussimg = gauss.apply(image, kernel_size=5)
+    gaussimg = gauss.apply(image, kernel_size=15)
 
     f, (ax1,ax2, ax3, ax4) = plt.subplots(1,4, sharey=True)
     ax1.imshow(image, cmap="gray")

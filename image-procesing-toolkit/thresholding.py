@@ -2,7 +2,7 @@ from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 
-from copy import copy
+from copy import copy, deepcopy
 
 
 def gkern(l=5, sig=1.):
@@ -19,8 +19,8 @@ def histogram(image):
     width, height = image.shape
     image=image.ravel()
 
-    print(image.shape)
-    hist=np.zeros((255,))
+    #print(image.shape)
+    hist=np.zeros((256,))
     for i in range(len(image)):
         val=image[i]
         #print(val)
@@ -36,7 +36,7 @@ class Thresholding:
     def apply(self, array:np.array, threshold: float) -> np.array:
         width, height = array.shape
 
-        newarray = copy(array)
+        newarray = deepcopy(array)
         for i in range(width):
             for j in range(height):
                 if array[i][j] <= threshold:
@@ -53,7 +53,7 @@ class AdaptiveGaussianThresholding:
     def apply(self, array:np.array, kernel_size:int=5) -> np.array:
         width, height = array.shape
 
-        newimage=np.asarray(array)
+        newimage=deepcopy(array)
         for i in range(width-4):
             for j in range(height-4):
                 gaussian_kernel=gkern(kernel_size)
@@ -73,7 +73,7 @@ class AdaptiveMeanThresholding:
     def apply(self, array:np.array, kernel_size:int=5) -> np.array:
         width, height = array.shape
 
-        newimage=np.asarray(array)
+        newimage=deepcopy(array)
         for i in range(width-4):
             for j in range(height-4):
                 Txy=np.mean(np.mean(array[i:(i+kernel_size), j:(j+kernel_size)]))
@@ -100,14 +100,14 @@ class MinimumErrorThresholding:
     def apply(self, array:np.array) -> np.array:
         width, height = array.shape
 
-        J = np.ones((255,))
+        J = np.ones((256,))
 
         # calculate histogram
         imagehist = histogram(array)
         #print(imagehist)
         #print(imagehist)
 
-        newimage=np.asarray(array)
+        newimage=deepcopy(array)
         for t in range(255):
             # Split the hostogram at the threshold T
             hist1 = imagehist[:t]
@@ -144,7 +144,7 @@ class MinimumErrorThresholding:
         #print(optimalThreshold)
 
 
-        newimage=np.asarray(array)
+        newimage=deepcopy(array)
         for i in range(width):
             for j in range(height):
                 val = array[i,j]
@@ -161,7 +161,7 @@ class BradleyRothThresholding:
 
     def apply(self, array:np.array, win_size: int=3, threshold:int=32) -> np.array:
         # Convert image to numpy array
-        img = np.array(array)
+        img = deepcopy(array)
         s = win_size
         t = threshold
 
@@ -354,7 +354,7 @@ class DoubleThreshold():
     def apply(self, array:np.array, threshold1:int, threshold2:int) -> np.array:
         width, height = array.shape
 
-        image=np.asarray(array)
+        image=deepcopy(array)
         for i in range(width):
             for j in range(height):
                 if array[i,j] < threshold1:
@@ -366,51 +366,70 @@ class DoubleThreshold():
         return image
 
 
+class KapsursEntropyBasedThresholding():
+    def __init__(self):
+        super().__init__()
+
+    def apply(self, array:np.array, threshold:int) -> np.array:
+        width, height = array.shape
+        pass
+
+
+class OtsuThresholding():
+    def __init__(self):
+        super().__init__()
+
+    def apply(self, array:np.array, threshold1:int) -> np.array:
+        width, height = array.shape
+        pass
+
+
+
+
 def main():
-    if __name__ == "main":
-        import cv2
-        image = cv2.imread("../../data/lena.jpg")    
-        image = image[:,:,0]
-        adap = AdaptiveGaussianThresholding()
-        newimage = adap.apply(image)
-        print(newimage)
+    #if __name__ == "main":
+    import cv2
+    image = cv2.imread("../data/lena.jpg")    
+    image = image[:,:,0]
+    origImage=image
+    #adap = AdaptiveGaussianThresholding()
+    #newimage1 = adap.apply(array=image, kernel_size=5)
+    #print(newimage1)
 
-        f, (ax1, ax2) = plt.subplots(1, 2, sharey=True)
-        ax1.imshow(image)
-        ax2.imshow(newimage)
-        plt.show()
-
-
-        amplitude=1
-        gauss_image = np.ones((5,5))
-        gauss_width,gauss_height=gauss_image.shape
-        centerX = np.floor(gauss_width/2)
-        centerY = np.floor(gauss_height/2)
-        sigma=0.09
-
-        gaussian=np.asarray(gauss_image)
-        for ii in range(gauss_width):
-            for jj in range(gauss_height):
-                gaussian[ii,jj]=  amplitude * np.exp(-(((gauss_image[ii, jj]-centerX)**2)/2*sigma**2 + ((gauss_image[ii,jj]-centerY)**2)/2*sigma**2 ))
-        print(gaussian)
-        print(list(gaussian[0]))
+    th=Thresholding()
+    imageTH=th.apply(image, 90)
 
 
-main()
+    amt=BradleyRothThresholding()
+    imageAMT=amt.apply(image, win_size=3, threshold=47)
+
+    met=MinimumErrorThresholding()
+    imageMET=met.apply(image)
+
+    agt=AdaptiveGaussianThresholding()
+    imageAGT=agt.apply(image)
+
+
+    double=DoubleThreshold()
+    imagedouble=double.apply(array=image, threshold1=100, threshold2=140)
+
+
+    f, (ax1,ax2, ax3, ax4, ax5) = plt.subplots(1,5, sharey=True)
+    ax1.set_title("Thresholding Algorithms")
+    ax1.imshow(origImage, cmap="gray")
+    ax2.imshow(imageTH, cmap="gray")
+    ax3.imshow(imageAMT, cmap="gray")
+    ax4.imshow(imageAGT, cmap="gray")
+    ax5.imshow(imagedouble, cmap="gray")
+    #ax1.suptitle("Image")
+    ax2.title.set_text("Vanilla")
+    ax3.title.set_text("Bradley Roth")
+    ax4.title.set_text("Adaptivke Gaussian")
+    ax5.title.set_text("Double")
+    plt.show()
+
+
+#main()
 
 
 
-import cv2
-image = cv2.imread("../data/lena.jpg")    
-image = image[:,:,0]
-#adap = AdaptiveGaussianThresholding()
-#newimage1 = adap.apply(array=image, kernel_size=5)
-#print(newimage1)
-
-mean=DoubleThreshold()
-newimage2=mean.apply(array=image, threshold1=100, threshold2=140)
-
-f, (ax1, ax2) = plt.subplots(1, 2, sharey=True)
-#ax1.imshow(newimage1, cmap="gray")
-ax1.imshow(newimage2, cmap="gray")
-plt.show()
