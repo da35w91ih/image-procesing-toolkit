@@ -31,6 +31,8 @@ Shape-based image processing operations commonly applied to binary and grayscale
 
 ### 3. Image Enhancement
 
+![image info](static/enhancement.png)
+
 Techniques for improving image contrast, brightness, and visual quality.
 
 - **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast while limiting noise amplification.
