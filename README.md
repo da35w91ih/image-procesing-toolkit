@@ -96,7 +96,8 @@ Techniques for aligning two or more images of the same scene or object.
 ### Motion analysis
 Motion Analysis explores different approaches to identifying movement between consecutive video frames. The project implements fundamental motion detection techniques and provides visual representations of detected changes over time.
 
-![](videos/dfly_framediff.mp4)
+
+<video src="videos/dfly_framediff.mp4" width="320" height="240" controls></video>
 
 
 Techniques for differencing two or more images of the same scene or object:
