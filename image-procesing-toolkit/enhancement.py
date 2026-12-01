@@ -1,5 +1,6 @@
 import numpy as np
-
+from copy import deepcopy, copy
+import cv2
 
 # histogram
 def histogram(image):
@@ -20,7 +21,8 @@ class HistogramEqualization:
     def __init__(self):
         super(HistogramEqualization, self).__init__()
 
-    def apply(self, image:np.array , kernel_size:int=3) -> np.array:        
+    def apply(self, image:np.array , kernel_size:int=3) -> np.array:  
+        width, height=image.shape      
         hist = histogram(image)
 
         # normalized histogram
@@ -78,6 +80,9 @@ class CLAHE:
         for i in range(len(tiles)):
             hist=histogram(tiles[i])
 
+            # normalized histogram
+            normHist=hist / 256
+            
             thresh=th.apply(array=hist, threshold=threshold)
             thresh=np.min([hist, threshold])
             cdf = np.cumsum(normHist)
