@@ -22,6 +22,8 @@ Algorithms for identifying boundaries, contours, and intensity transitions withi
 
 ### 2. Morphological Operations
 
+![image info](static/morphological_operations.png)
+
 Shape-based image processing operations commonly applied to binary and grayscale images.
 
 - **Opening** – Removes small objects and noise while preserving larger structures.
