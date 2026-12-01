@@ -15,18 +15,19 @@ def gkern(l=5, sig=1.):
     return kernel / np.sum(kernel)
 
 
+# histogram
 def histogram(image):
     width, height = image.shape
     image=image.ravel()
 
-    #print(image.shape)
-    hist=np.zeros((256,))
+    print(image.shape)
+    hist=np.zeros((255,))
     for i in range(len(image)):
         val=image[i]
         #print(val)
         hist[val] = hist[val] + 1
         #print(hist)
-    return hist
+    return hist/(width*height)
 
 
 class Thresholding:
@@ -104,8 +105,6 @@ class MinimumErrorThresholding:
 
         # calculate histogram
         imagehist = histogram(array)
-        #print(imagehist)
-        #print(imagehist)
 
         newimage=deepcopy(array)
         for t in range(255):
@@ -144,7 +143,7 @@ class MinimumErrorThresholding:
         #print(optimalThreshold)
 
 
-        newimage=deepcopy(array)
+        #newimage=deepcopy(newimage)
         for i in range(width):
             for j in range(height):
                 val = array[i,j]
@@ -272,7 +271,7 @@ class MinimumCrossEntropyThresholding:
     def apply(self, array:np.array, win_size: int=3, threshold:int=32) -> np.array:
         width, height = array.shape
         hist=histogram(array)
-        hn=hist/(width*height)
+        hn=hist
 
         CE=np.zeros((255,))
 
@@ -280,7 +279,7 @@ class MinimumCrossEntropyThresholding:
         imEntropy=np.zeros((256,))
         for i in range(255):
             imEntropy[i]=imEntropy[i]+(i*hn[i]*np.log(i))
-        print(imEntropy)
+        #print(imEntropy)
 
 
         # MCE
@@ -322,7 +321,7 @@ class MinimumCrossEntropyThresholding:
 
             
             # Cross Entropy 
-            CE[t]= imEntropy - lowEntropy - highEntropy; 
+            CE[t]=imEntropy - lowEntropy - highEntropy; 
 
 
 
@@ -336,8 +335,7 @@ class MinimumCrossEntropyThresholding:
                 D_min=entropie(t)
                 threshold=t-1
 
-        newimage = np.asarray(image);
-
+        newimage = deepcopy(array)
         for i in range(width):
             for j in range(height):
                 if array[i,j] <= threshold:
@@ -391,7 +389,7 @@ def main():
     import cv2
     image = cv2.imread("../data/lena.jpg")    
     image = image[:,:,0]
-    origImage=image
+    origImage=deepcopy(image)
     #adap = AdaptiveGaussianThresholding()
     #newimage1 = adap.apply(array=image, kernel_size=5)
     #print(newimage1)
@@ -403,8 +401,8 @@ def main():
     amt=BradleyRothThresholding()
     imageAMT=amt.apply(image, win_size=3, threshold=47)
 
-    met=MinimumErrorThresholding()
-    imageMET=met.apply(image)
+    met=MinimumCrossEntropyThresholding()
+    imageMET=met.apply(origImage)
 
     agt=AdaptiveGaussianThresholding()
     imageAGT=agt.apply(image)
@@ -414,22 +412,24 @@ def main():
     imagedouble=double.apply(array=image, threshold1=100, threshold2=140)
 
 
-    f, (ax1,ax2, ax3, ax4, ax5) = plt.subplots(1,5, sharey=True)
+    f, (ax1,ax2, ax3, ax4, ax5, ax6) = plt.subplots(1,6, sharey=True)
     ax1.set_title("Thresholding Algorithms")
     ax1.imshow(origImage, cmap="gray")
     ax2.imshow(imageTH, cmap="gray")
     ax3.imshow(imageAMT, cmap="gray")
     ax4.imshow(imageAGT, cmap="gray")
     ax5.imshow(imagedouble, cmap="gray")
+    ax6.imshow(imageMET, cmap="gray")
     #ax1.suptitle("Image")
     ax2.title.set_text("Vanilla")
     ax3.title.set_text("Bradley Roth")
     ax4.title.set_text("Adaptivke Gaussian")
     ax5.title.set_text("Double")
+    ax6.title.set_text("Minimum Error")
     plt.show()
 
 
-#main()
+main()
 
 
 
