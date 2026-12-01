@@ -97,32 +97,36 @@ class GammaCorrection:
         return cv2.LUT(image, table)
 
 
-import cv2
-from copy import deepcopy
 
-image = cv2.imread("../data/lena.jpg")    
-image = image[:,:,0]
-new_image=deepcopy(image)
-width, height = image.shape
+def main():
+    import cv2
+    from copy import deepcopy
+
+    image = cv2.imread("../data/lena.jpg")    
+    image = image[:,:,0]
+    new_image=deepcopy(image)
+    width, height = image.shape
 
 
-histeq=HistogramEqualization()
-histeq_image=histeq.apply(new_image)
+    histeq=HistogramEqualization()
+    histeq_image=histeq.apply(new_image)
 
-gammacorr=GammaCorrection()
-gamma_image=gammacorr.apply(new_image)
+    gammacorr=GammaCorrection()
+    gamma_image=gammacorr.apply(new_image)
 
-#clahe=CLAHE()
-#clahe_image=clahe.apply(new_image)
+    #clahe=CLAHE()
+    #clahe_image=clahe.apply(new_image)
 
-import matplotlib.pyplot as plt
+    import matplotlib.pyplot as plt
 
-f, (ax1, ax2, ax3) = plt.subplots(1,3, sharey=True)
-ax1.imshow(image, cmap="gray")
-ax2.imshow(histeq_image, cmap="gray")
-ax3.imshow(gamma_image, cmap="gray")
-ax1.title.set_text("Image")
-ax2.title.set_text("Histogram Equalization")
-ax3.title.set_text("Gamma Correction")
-plt.show()
+    f, (ax1, ax2, ax3) = plt.subplots(1,3, sharey=True)
+    ax1.imshow(image, cmap="gray")
+    ax2.imshow(histeq_image, cmap="gray")
+    ax3.imshow(gamma_image, cmap="gray")
+    ax1.title.set_text("Image")
+    ax2.title.set_text("Histogram Equalization")
+    ax3.title.set_text("Gamma Correction")
+    plt.show()
 
+
+#main()
