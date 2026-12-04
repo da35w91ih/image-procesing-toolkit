@@ -19,7 +19,7 @@ def gkern(l=5, sig=1.):
 
 class MeanFilter:
     def __init__(self):
-        super().__init__()
+        super(MeanFilter, self).__init__()
 
     def apply(self, image:np.array , kernel_size:int=7) -> np.array:
         width, height = image.shape
@@ -34,7 +34,7 @@ class MeanFilter:
 
 class GaussianFilter:
     def __init__(self):
-        super().__init__()
+        super(GaussianFilter, self).__init__()
 
     def apply(self, image:np.array, kernel_size:int=15, amplitude: int=255, sigma: float=10.1):
         width,height=image.shape
@@ -53,7 +53,7 @@ class GaussianFilter:
 
 class MedianFilter:
     def __init__(self):
-        super().__init__()
+        super(MeanFilter, self).__init__()
 
     def apply(self, image:np.array , kernel_size:int=7) -> np.array:
         width, height = image.shape
@@ -67,7 +67,8 @@ class MedianFilter:
 
 
 class BilateralFilter:
-    pass
+    def __init__(self):
+        super(BilateralFilter, self).__init__()
 
 
 class TotalVariationDenoising:
