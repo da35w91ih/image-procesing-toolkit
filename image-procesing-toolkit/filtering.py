@@ -36,15 +36,18 @@ class GaussianFilter:
     def __init__(self):
         super().__init__()
 
-    def apply(self, image:np.array, kernel_size:int=15, amplitude: int=255, sigma: float=10):
+    def apply(self, image:np.array, kernel_size:int=15, amplitude: int=255, sigma: float=10.1):
         width,height=image.shape
+        kernel_sub=kernel_size-1
 
-        kernel = gkern(kernel_size)
+        kernel = gkern(kernel_size, sig=sigma)
         
         newimage = np.copy(image)
-        for i in range(width-14):
-            for j in range(height-14):
+        hxy=np.zeros_like(image)
+        for i in range(width-kernel_sub):
+            for j in range(height-kernel_sub):
                 newimage[i,j] = np.sum(np.sum(image[i:(i+kernel_size),j:(j+kernel_size)] * kernel))
+                #hxy[i,j] = amplitude*(1/(2*np.pi*sigma**2))*np.exp(-(i**2+j**2)/(2*sigma**2))
         return newimage
       
 
@@ -67,24 +70,35 @@ class BilateralFilter:
     pass
 
 
+class TotalVariationDenoising:
+    pass
+
+
+class RichardsonLucy:
+    pass
+
+
+
 
 def main():
     import cv2
     from copy import copy, deepcopy
     image = cv2.imread("../data/lena.jpg")    
     image = image[:,:,0]
-    image_orig = deepcopy(image)
     width, height = image.shape
 
 
     mean = MeanFilter()
-    meanimg = mean.apply(image, kernel_size=5)
+    image_mean = deepcopy(image)
+    meanimg = mean.apply(image_mean, kernel_size=31)
 
     median = MedianFilter()
-    medianimg = median.apply(image, kernel_size=5)
+    image_median=deepcopy(image)
+    medianimg = median.apply(image_median, kernel_size=31)
 
     gauss = GaussianFilter()
-    gaussimg = gauss.apply(image, kernel_size=15)
+    image_gauss=deepcopy(image)
+    gaussimg = gauss.apply(image_gauss, kernel_size=15, sigma=20)
 
     f, (ax1,ax2, ax3, ax4) = plt.subplots(1,4, sharey=True)
     ax1.imshow(image, cmap="gray")
