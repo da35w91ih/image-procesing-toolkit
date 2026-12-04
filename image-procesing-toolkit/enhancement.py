@@ -102,6 +102,54 @@ class GammaCorrection:
         return cv2.LUT(image, table)
 
 
+class Darkening:
+    def __init__(self):
+        super(Darkening, self).__init__()
+
+    def apply(self, array:np.array , value:float) -> np.array:
+        return array-value
+
+
+class LowerContrast:
+    def __init__(self):
+        super(LowerContrast, self).__init__()
+
+    def apply(self, array:np.array , factor:float=0.5) -> np.array:
+        return ((array/255)**factor)*255
+
+
+class NonlinearLowerContrast:
+    def __init__(self):
+        super(LowerContrast, self).__init__()
+
+    def apply(self, array:np.array , factor:float=0.5) -> np.array:
+        return array*factor
+    
+
+class Invertation:
+    def __init__(self):
+        super(Invertation, self).__init__()
+
+    def apply(self, array:np.array) -> np.array:
+        return 255-array
+
+
+class RaiseContrast:
+    def __init__(self):
+        super(RaiseContrast, self).__init__()
+
+    def apply(self, array:np.array, factor:float=2) -> np.array:
+        return array*factor
+
+
+class NonlinearRaiseContrast:
+    def __init__(self):
+        super(NonlinearRaiseContrast, self).__init__()
+
+    def apply(self, array:np.array, factor:float=2) -> np.array:
+        return ((array/255)**factor)*255
+
+
 
 def main():
     import cv2
@@ -123,7 +171,7 @@ def main():
     #clahe_image=clahe.apply(new_image)
 
     import matplotlib.pyplot as plt
-
+    
     f, (ax1, ax2, ax3) = plt.subplots(1,3, sharey=True)
     ax1.imshow(image, cmap="gray")
     ax2.imshow(histeq_image, cmap="gray")
