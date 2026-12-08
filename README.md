@@ -37,9 +37,18 @@ Shape-based image processing operations commonly applied to binary and grayscale
 
 Techniques for improving image contrast, brightness, and visual quality.
 
-- **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast while limiting noise amplification.
-- **Gamma Correction** – Adjusts image brightness using a nonlinear intensity transformation.
-- **Histogram Equalization** – Improves global image contrast by redistributing intensity values.
+- **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast by equalizing image regions independently while limiting noise amplification through contrast clipping.
+- **Gamma Correction** – Adjusts image brightness using a nonlinear intensity transformation, allowing shadows and highlights to be brightened or darkened without uniformly changing all pixel values.
+- **Histogram Equalization** – Improves global image contrast by redistributing intensity values across the available range, making details more visible in poorly contrasted images.
+- **Darkening** – Reduces the overall brightness of an image by decreasing pixel intensity values, making the image appear darker while preserving its original color relationships.
+- **Lower Contrast** – Reduces the difference between bright and dark regions by compressing the intensity range, resulting in a softer and more uniform appearance.
+- **Nonlinear Lower Contrast** – Reduces contrast using a nonlinear intensity transformation, selectively compressing tonal differences while preserving important details in specific brightness regions.
+- **Inversion** – Reverses the intensity values of an image by converting bright pixels into dark ones and dark pixels into bright ones, producing a negative-like visual effect.
+- **Raise Contrast** – Increases the difference between bright and dark regions by expanding the intensity range, making image details and structures more distinguishable.
+- **Raise Nonlinear Contrast** – Enhances contrast through a nonlinear intensity transformation, selectively increasing tonal differences in certain brightness ranges to emphasize details while maintaining other regions.
+
+&#x20;Share
+
 
 ### 4. Feature Extraction
 
