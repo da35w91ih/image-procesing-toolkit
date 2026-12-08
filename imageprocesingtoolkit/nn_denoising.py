@@ -39,7 +39,7 @@ class DnCNN(nn.Module):
 
 class Unet(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(Unet, self).__init__()
         pass
 
     def forward(self, x):
@@ -49,7 +49,7 @@ class Unet(nn.Module):
 
 class REDNet(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(REDNet, self).__init__()
         pass
 
     def forward(self, x):
@@ -58,7 +58,7 @@ class REDNet(nn.Module):
 
 class FFDNet(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(FFDNet, self).__init__()
         pass
 
     def forward(self, x):
@@ -67,7 +67,7 @@ class FFDNet(nn.Module):
 
 class Restormer(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(Restormer, self).__init__()
         pass
 
     def forward(self, x):
@@ -76,7 +76,7 @@ class Restormer(nn.Module):
 
 class SwinIR(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(SwinIR, self).__init__()
         pass
 
     def forward(self, x):
@@ -85,7 +85,7 @@ class SwinIR(nn.Module):
 
 class NAFNet(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(NAFNet, self).__init__()
         pass
 
     def forward(self, x):
@@ -94,7 +94,7 @@ class NAFNet(nn.Module):
 
 class MIRNet(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(MIRNet, self).__init__()
         pass
 
     def forward(self, x):
@@ -104,7 +104,7 @@ class MIRNet(nn.Module):
 
 class Noise2Noise(nn.Module):
     def __init__(self):
-        super(DnCNN, self).__init__()
+        super(Noise2Noise, self).__init__()
         pass
 
     def forward(self, x):
