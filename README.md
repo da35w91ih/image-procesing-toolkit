@@ -9,6 +9,24 @@ Whether you are working on computer vision applications, image analysis, or expe
 
 ## ✨ Features
 
+
+### 0. Noise
+# Overview of Image Noise Types
+
+| No. | Noise Type | Description | Characteristics |
+|---:|---|---|---|
+| 1 | Gaussian Noise | Random noise following a normal probability distribution. | Additive, normally distributed |
+| 2 | Salt-and-Pepper Noise | Random pixels replaced with minimum (black) or maximum (white) intensity values. | Sparse, impulsive |
+| 3 | Gamma Noise | Noise following a Gamma probability distribution. | Non-negative, asymmetric |
+| 4 | Speckle Noise | Interference-based noise commonly found in ultrasound and SAR images. | Multiplicative, signal-dependent |
+| 5 | Poisson Noise | Random fluctuations caused by photon or particle counting. | Signal-dependent, discrete |
+| 6 | Exponential Noise | Noise following an exponential probability distribution. | Non-negative, right-skewed |
+| 7 | Rayleigh Noise | Noise following a Rayleigh probability distribution. | Non-negative, asymmetric |
+| 8 | Uniform Noise | Random noise values uniformly distributed within a specified interval. | Additive, bounded |
+| 9 | Cauchy Noise | Noise following a Cauchy probability distribution. | Heavy-tailed, extreme outliers |
+| 10 | Pink Noise (1/f Noise) | Noise with power spectral density inversely proportional to frequency. | Frequency-dependent, stronger low-frequency components |
+
+
 ### 1. Edge Detection
 
 ![image info](static/edge_detection.png)
