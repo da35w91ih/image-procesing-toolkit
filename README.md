@@ -9,6 +9,24 @@ Whether you are working on computer vision applications, image analysis, or expe
 
 ## ✨ Features
 
+
+### 0. Noise
+# Overview of Image Noise Types
+
+| No. | Noise Type | Description | Characteristics |
+|---:|---|---|---|
+| 1 | Gaussian Noise | Random noise following a normal probability distribution. | Additive, normally distributed |
+| 2 | Salt-and-Pepper Noise | Random pixels replaced with minimum (black) or maximum (white) intensity values. | Sparse, impulsive |
+| 3 | Gamma Noise | Noise following a Gamma probability distribution. | Non-negative, asymmetric |
+| 4 | Speckle Noise | Interference-based noise commonly found in ultrasound and SAR images. | Multiplicative, signal-dependent |
+| 5 | Poisson Noise | Random fluctuations caused by photon or particle counting. | Signal-dependent, discrete |
+| 6 | Exponential Noise | Noise following an exponential probability distribution. | Non-negative, right-skewed |
+| 7 | Rayleigh Noise | Noise following a Rayleigh probability distribution. | Non-negative, asymmetric |
+| 8 | Uniform Noise | Random noise values uniformly distributed within a specified interval. | Additive, bounded |
+| 9 | Cauchy Noise | Noise following a Cauchy probability distribution. | Heavy-tailed, extreme outliers |
+| 10 | Pink Noise (1/f Noise) | Noise with power spectral density inversely proportional to frequency. | Frequency-dependent, stronger low-frequency components |
+
+
 ### 1. Edge Detection
 
 ![image info](static/edge_detection.png)
@@ -37,9 +55,18 @@ Shape-based image processing operations commonly applied to binary and grayscale
 
 Techniques for improving image contrast, brightness, and visual quality.
 
-- **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast while limiting noise amplification.
-- **Gamma Correction** – Adjusts image brightness using a nonlinear intensity transformation.
-- **Histogram Equalization** – Improves global image contrast by redistributing intensity values.
+- **CLAHE (Contrast Limited Adaptive Histogram Equalization)** – Enhances local contrast by equalizing image regions independently while limiting noise amplification through contrast clipping.
+- **Gamma Correction** – Adjusts image brightness using a nonlinear intensity transformation, allowing shadows and highlights to be brightened or darkened without uniformly changing all pixel values.
+- **Histogram Equalization** – Improves global image contrast by redistributing intensity values across the available range, making details more visible in poorly contrasted images.
+- **Darkening** – Reduces the overall brightness of an image by decreasing pixel intensity values, making the image appear darker while preserving its original color relationships.
+- **Lower Contrast** – Reduces the difference between bright and dark regions by compressing the intensity range, resulting in a softer and more uniform appearance.
+- **Nonlinear Lower Contrast** – Reduces contrast using a nonlinear intensity transformation, selectively compressing tonal differences while preserving important details in specific brightness regions.
+- **Inversion** – Reverses the intensity values of an image by converting bright pixels into dark ones and dark pixels into bright ones, producing a negative-like visual effect.
+- **Raise Contrast** – Increases the difference between bright and dark regions by expanding the intensity range, making image details and structures more distinguishable.
+- **Raise Nonlinear Contrast** – Enhances contrast through a nonlinear intensity transformation, selectively increasing tonal differences in certain brightness ranges to emphasize details while maintaining other regions.
+
+&#x20;Share
+
 
 ### 4. Feature Extraction
 
