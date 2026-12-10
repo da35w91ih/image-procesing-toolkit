@@ -376,7 +376,7 @@ class KNNBackgroundSubtraction():
 
 
 def main():
-    #import gif2numpy
+    import gif2numpy
     import cv2
 
     np_frames, extensions, image_specifications = gif2numpy.convert("../data/dragonfly.gif")
