@@ -58,6 +58,67 @@ GLaplaciany = np.array([[-1,-1,-1],
 
 
 class SobelEdgeDetection:
+    """
+    Detects edges and object boundaries in images using the Sobel
+    operator, a gradient-based image processing technique.
+
+    The Sobel operator estimates the first-order derivatives of
+    image intensity in the horizontal and vertical directions.
+    It uses two convolution kernels (Sobel X and Sobel Y) to
+    highlight intensity changes along the respective axes.
+
+    The resulting horizontal and vertical gradients are combined
+    to calculate the overall gradient magnitude, indicating the
+    strength of edges at each pixel. The gradient direction can
+    also be calculated to determine the orientation of detected
+    edges.
+
+    When to use:
+        - When detecting object boundaries and contours.
+        - When identifying horizontal and vertical edges.
+        - When extracting structural features from images.
+        - When preparing images for contour detection.
+        - When analyzing changes in image intensity.
+        - When performing basic feature extraction.
+
+    Applications:
+        - Object detection and recognition.
+        - Image segmentation and analysis.
+        - Shape and contour detection.
+        - Lane and road boundary detection.
+        - Document image processing.
+        - Industrial quality inspection.
+        - Medical image analysis.
+        - Feature extraction for computer vision applications.
+
+    Args:
+        image (numpy.ndarray): Input image. For OpenCV histogram
+            equalization, the input must be an 8-bit, single-channel
+            grayscale image (uint8).
+
+    Returns:
+        numpy.ndarray: Contrast-enhanced image with equalized
+            intensity distribution.
+
+    Notes:
+        - Uses two convolution kernels to calculate horizontal
+          and vertical image gradients.
+        - Detects edges based on changes in pixel intensity.
+        - The gradient magnitude represents edge strength.
+        - The gradient direction describes edge orientation.
+        - Larger kernel sizes provide stronger smoothing but may
+          reduce the precision of edge localization.
+        - Sensitive to image noise and may produce false edges.
+        - Applying Gaussian smoothing before edge detection can
+          reduce noise sensitivity.
+        - Does not inherently distinguish meaningful object
+          boundaries from other intensity variations.
+        - Computationally efficient and suitable for real-time
+          image processing.
+
+    See Also:
+        Morphological operations, Filtering
+    """
     def __init__(self):
         super().__init__()
 
@@ -85,6 +146,67 @@ class SobelEdgeDetection:
 
 
 class PrewitEdgeDetection:
+    """
+    Detects edges and object boundaries in images using the Prewitt
+    operator, a gradient-based image processing technique.
+
+    The Prewitt operator estimates the first-order derivatives of
+    image intensity in the horizontal and vertical directions.
+    It applies two convolution kernels (Prewitt X and Prewitt Y)
+    to identify intensity changes along the respective axes.
+
+    The horizontal and vertical gradients are combined to calculate
+    the overall gradient magnitude, representing the strength of
+    detected edges. The gradient direction can also be calculated
+    to determine the orientation of edges.
+
+    When to use:
+        - When detecting object boundaries and contours.
+        - When identifying horizontal and vertical edges.
+        - When extracting structural features from images.
+        - When performing basic edge detection with simple kernels.
+        - When preparing images for segmentation and feature extraction.
+        - When analyzing intensity transitions in images.
+
+    Applications:
+        - Object detection and recognition.
+        - Image segmentation and analysis.
+        - Shape and contour detection.
+        - Document image processing.
+        - Industrial quality inspection.
+        - Lane and road boundary detection.
+        - Medical image analysis.
+        - Basic computer vision and feature extraction.
+
+    Args:
+        image (numpy.ndarray): Input image. For OpenCV histogram
+            equalization, the input must be an 8-bit, single-channel
+            grayscale image (uint8).
+
+    Returns:
+        numpy.ndarray: Contrast-enhanced image with equalized
+            intensity distribution.
+
+    Notes:
+        - Uses two convolution kernels to calculate horizontal
+          and vertical image gradients.
+        - Detects edges based on changes in pixel intensity.
+        - Uses equally weighted neighboring pixels in its kernels.
+        - The gradient magnitude represents edge strength.
+        - The gradient direction describes edge orientation.
+        - Computationally simple and efficient.
+        - Generally more sensitive to noise than more advanced
+          edge detection techniques.
+        - Does not inherently distinguish meaningful object
+          boundaries from other intensity variations.
+        - Applying Gaussian smoothing before edge detection can
+          help reduce noise sensitivity.
+        - Provides less sophisticated noise handling than
+          multi-stage methods such as Canny Edge Detection.
+
+    See Also:
+        Morphological Operations, Filtering
+    """
     def __init__(self):
         super().__init__()
 
@@ -111,6 +233,68 @@ class PrewitEdgeDetection:
 
 
 class LaplacianEdgeDetection:
+    """
+    Detects edges and object boundaries in images using the Laplacian
+    operator, a second-order derivative-based image processing technique.
+
+    The Laplacian operator calculates the second-order spatial
+    derivatives of image intensity in both horizontal and vertical
+    directions. These derivatives are combined to highlight regions
+    where the image intensity changes rapidly.
+
+    Unlike gradient-based operators such as Sobel and Prewitt, the
+    Laplacian operator is isotropic and detects intensity transitions
+    independently of edge orientation. Edges can be identified by
+    detecting zero-crossings or thresholding the Laplacian response.
+
+    When to use:
+        - When detecting edges in multiple orientations.
+        - When identifying rapid intensity changes.
+        - When extracting object boundaries and image structures.
+        - When detecting fine details and small image features.
+        - When performing edge-based image analysis.
+        - When enhancing image details using second-order derivatives.
+
+    Applications:
+        - Object boundary and contour detection.
+        - Image segmentation and analysis.
+        - Medical image processing.
+        - Industrial quality inspection.
+        - Document image analysis.
+        - Texture and feature extraction.
+        - Image sharpening and detail enhancement.
+        - Preprocessing for computer vision applications.
+
+    Args:
+        image (numpy.ndarray): Input image. For OpenCV histogram
+            equalization, the input must be an 8-bit, single-channel
+            grayscale image (uint8).
+
+    Returns:
+        numpy.ndarray: Contrast-enhanced image with equalized
+            intensity distribution.
+
+    Notes:
+        - Uses second-order spatial derivatives to detect intensity
+          transitions.
+        - Detects edges independently of their orientation.
+        - Can highlight fine details and small image structures.
+        - More sensitive to image noise than first-order gradient
+          operators such as Sobel and Prewitt.
+        - Applying Gaussian smoothing before edge detection can
+          reduce noise sensitivity.
+        - Edge detection can be performed using zero-crossing
+          detection or thresholding of the Laplacian response.
+        - The resulting Laplacian image may contain positive and
+          negative values.
+        - Appropriate data types should be used to preserve
+          negative gradient responses.
+        - Does not inherently distinguish meaningful object
+          boundaries from noise or texture variations.
+
+    See Also:
+        Morphological Operations, Filtering
+    """
     def __init__(self):
         super().__init__()
 
@@ -142,6 +326,74 @@ class LaplacianEdgeDetection:
 
 
 class CannyEdgeDetection:
+    """
+    Detects edges and object boundaries in images using the Canny
+    edge detection algorithm, a multi-stage edge detection technique.
+
+    The algorithm identifies significant intensity transitions
+    while reducing noise and suppressing weak or irrelevant edges.
+
+    Canny Edge Detection consists of five main processing stages:
+        1. Noise reduction using Gaussian smoothing.
+        2. Gradient calculation to determine edge strength and direction.
+        3. Non-maximum suppression to thin detected edges.
+        4. Double thresholding to classify strong, weak, and irrelevant
+           edge responses.
+        5. Edge tracking by hysteresis to retain weak edges connected
+           to strong edges and discard isolated responses.
+
+    The resulting edge map highlights significant image boundaries
+    while minimizing noise, thick edges, and disconnected edge segments.
+
+    When to use:
+        - When accurate and well-defined edge detection is required.
+        - When detecting object boundaries and contours.
+        - When extracting structural features from images.
+        - When identifying thin and connected edges.
+        - When processing images containing moderate amounts of noise.
+        - When preparing images for segmentation and object recognition.
+
+    Applications:
+        - Object detection and recognition.
+        - Image segmentation and contour extraction.
+        - Lane and road boundary detection.
+        - Industrial quality inspection.
+        - Medical image analysis.
+        - Document and character recognition.
+        - Shape analysis and feature extraction.
+        - Robotics and autonomous navigation.
+
+    Args:
+        image (numpy.ndarray): Input image. For OpenCV histogram
+            equalization, the input must be an 8-bit, single-channel
+            grayscale image (uint8).
+
+    Returns:
+        numpy.ndarray: Contrast-enhanced image with equalized
+            intensity distribution.
+
+    Notes:
+        - Uses Gaussian smoothing to reduce image noise.
+        - Calculates image gradients to determine edge strength
+          and orientation.
+        - Applies non-maximum suppression to obtain thin edges.
+        - Uses two thresholds to distinguish strong and weak edges.
+        - Hysteresis thresholding preserves weak edges connected
+          to strong edges.
+        - The lower and upper thresholds strongly influence the
+          detection sensitivity.
+        - A low threshold may introduce false edges, while a high
+          threshold may cause relevant edges to be missed.
+        - Generally provides better edge localization and continuity
+          than simple gradient-based operators.
+        - Computationally more expensive than basic operators
+          such as Sobel and Prewitt.
+        - Does not inherently distinguish meaningful object
+          boundaries from other significant intensity transitions.
+
+    See Also:
+        Morphological Operations, Filtering
+    """
     def __init__(self, array):
         super(CannyEdgeDetection, self).__init__()
         self.pos = [0, 0]
