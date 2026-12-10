@@ -12,8 +12,7 @@ Whether you are working on computer vision applications, image analysis, or expe
 ## ✨ Features
 
 
-### 0. Noise
-# Overview of Image Noise Types
+### 0. Overview of Image Noise Types
 
 | No. | Noise Type | Description | Characteristics |
 |---:|---|---|---|
@@ -66,8 +65,6 @@ Techniques for improving image contrast, brightness, and visual quality.
 - **Inversion** – Reverses the intensity values of an image by converting bright pixels into dark ones and dark pixels into bright ones, producing a negative-like visual effect.
 - **Raise Contrast** – Increases the difference between bright and dark regions by expanding the intensity range, making image details and structures more distinguishable.
 - **Raise Nonlinear Contrast** – Enhances contrast through a nonlinear intensity transformation, selectively increasing tonal differences in certain brightness ranges to emphasize details while maintaining other regions.
-
-&#x20;Share
 
 
 ### 4. Feature Extraction
